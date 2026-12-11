@@ -24,6 +24,30 @@
           "value": "本命题比较常数项为半正定矩阵的任意实对称矩阵束在整个正参数轴上的符号差，涵盖矩阵奇异时的参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes zero dimension, weak semidefiniteness, singular matrices, repeated eigenvalues, zero eigenvalues and equal positive parameters. The empty spectrum has signature zero, and zero roots enter neither strict filter.",
+        "correspondence": {
+          "conclusion": "For every ordered pair of positive real parameters the signature at the larger parameter is at most its value at the smaller parameter.",
+          "correspondence": "The two quantified Lean matrix arguments are indexed by the same finite set. Positive semidefiniteness supplies symmetry and the nonnegative quadratic form. Hermitian symmetry over the reals supplies the other symmetry. Real symmetry identifies all characteristic roots with the spectral eigenvalues.",
+          "definitions": "Definitions Seven and Eight count eigenvalues with multiplicity and give the positive count minus the negative count. Lean takes the corresponding integer difference of the strict sign filters on the characteristic root multiset.",
+          "hypotheses": "The matrices are real and square of one common finite size. The constant matrix is symmetric positive semidefinite, the other matrix is symmetric, and Definition Three supplies the positive real parameter domain.",
+          "reviewer": "site-review-4sCUEr7uYCjT4r_BwVY0kabkcJR7LZTZIjKMjDQbsu0",
+          "scope": "The audited target is the unnumbered extension on page seven. The published graph Conjecture One is recovered using a combinatorial Laplacian as the constant term and an adjacency matrix as the variable term. Figure Two supplies numerical illustrations.",
+          "source_statement": "In the first paragraph after Conjecture One, the authors explicitly extend the monotonicity question from mixed graph matrices to every sum of a real symmetric positive semidefinite matrix and a positive multiple of a real symmetric matrix."
+        },
+        "dependencies": "The target imports Mathlib and uses finite square matrices, positive semidefiniteness, Hermitian symmetry, characteristic polynomials and multiset operations. The comparison to spectral signature uses the real symmetric spectral theorem. No graph data appear in the target.",
+        "domains": "The dimension is any natural number, both matrices act on its finite real coordinate space, and the inequality is quantified over all ordered pairs of strictly positive real parameters.",
+        "evidence": {
+          "audit_sha256": "0989575bbf666d29c81ecf11c15ea385a20c62d24eeb1f6311c20c54dd31089d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "115437de2acff906a96e1ff3afcfbbcd732b7de72ffb63d64509898989ad3373"
+        },
+        "nonvacuity": "For instance, a one dimensional identity constant matrix and a negative identity coefficient satisfy the hypotheses. Their scalar pencil has positive, zero and negative values as the positive parameter crosses one.",
+        "preparer": "site-publication-d9e8ff567549059189e1a6cc395661e152322383",
+        "reviewer": "site-review-4sCUEr7uYCjT4r_BwVY0kabkcJR7LZTZIjKMjDQbsu0",
+        "source_sha256": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab",
+        "target_digest": "2da31f0e59c480e275ef58ce1fe162217141329d610c6aacd5c1fcd6aadd98e7"
+      },
       "source": {
         "authors": [
           "Riccardo Bonetto",
@@ -35,7 +59,7 @@
         "revision": "d9e8ff567549059189e1a6cc395661e152322383",
         "sha256": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2da31f0e59c480e275ef58ce1fe162217141329d610c6aacd5c1fcd6aadd98e7"
     }
   }
