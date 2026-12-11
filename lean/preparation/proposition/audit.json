@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural dimension includes the empty index set. Matrix symmetry is meaningful for singular matrices and matrices with repeated eigenvalues.",
+      "clause": "real-symmetric-matrices",
+      "conclusion": "Both matrices in the signature comparison are real symmetric because the symmetric matrices are closed under real scaling and addition.",
+      "definitions": "Indexing rows and columns by the same finite type represents a square matrix. Hermitian symmetry agrees with transpose symmetry over real entries.",
+      "dependencies": "The correspondence uses the Mathlib finite matrix type over the real field and its Hermitian predicate, with real conjugation equal to the identity.",
+      "hypotheses": "The positive semidefinite condition supplies symmetry of the constant matrix. The variable matrix has its own Hermitian symmetry hypothesis over the reals.",
+      "nonvacuity": "The real identity and negative real identity in dimension one give an admissible coefficient pair outside the simple graph realization.",
+      "quantifiers": "The outer universal binders range over every natural number and every ordered pair of real square matrices of that size.",
+      "scope_and_credit": "The arbitrary real matrix carrier is stated by Bonetto and Jardón Kojakhmetov in the first paragraph after Conjecture One on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weak nonnegativity includes the zero matrix and any singular positive semidefinite constant matrix. Zero dimensional quadratic forms are identically zero.",
+      "clause": "positive-semidefinite-constant",
+      "conclusion": "The matrix pair satisfying these hypotheses is the input to the signature comparison over the entire positive parameter axis.",
+      "definitions": "Over the reals, Mathlib positive semidefiniteness combines Hermitian symmetry and nonnegativity of the quadratic form. Real vector functions on the index set represent column vectors.",
+      "dependencies": "The target uses the Mathlib matrix positive semidefinite predicate, which encodes the README quadratic form condition and the required symmetry.",
+      "hypotheses": "Weak nonnegativity is imposed on the constant matrix. The variable matrix is required to be symmetric and can have eigenvalues of either sign.",
+      "nonvacuity": "A zero constant matrix with arbitrary symmetric variable matrix is admissible. A positive definite identity matrix is another admissible constant.",
+      "quantifiers": "The constant matrix is chosen for every common finite dimension. Its quadratic form is required to be nonnegative on every real vector of that dimension.",
+      "scope_and_credit": "The positive semidefinite hypothesis occurs explicitly in the authors’ generalization. Their Proposition Two identifies the graph Laplacian as an admissible constant term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots retain their multiplicities. Zero roots enter neither filter, and the empty matrix has constant characteristic polynomial one, giving two empty counts.",
+      "clause": "signature-with-multiplicity",
+      "conclusion": "The resulting signed integer is the positive eigenvalue count minus the negative count from Definitions Seven and Eight, including when that difference is negative.",
+      "definitions": "The characteristic polynomial roots form a multiset preserving algebraic multiplicity. The strict sign filters select positive and negative roots and the two counts are subtracted in the integers.",
+      "dependencies": "Mathlib supplies characteristic polynomials, polynomial root multisets and multiset filter and cardinality. The real symmetric spectral theorem gives the eigenvalue interpretation.",
+      "hypotheses": "Each pencil value is symmetric by the matrix hypotheses. This guarantees a real spectrum and makes the multiset of real characteristic roots exhaustive.",
+      "nonvacuity": "For a diagonal matrix with one positive entry and two negative entries, the signed difference is negative one. The integer subtraction represents that value.",
+      "quantifiers": "The local signature is defined for every real square matrix of the chosen dimension and is evaluated on two real symmetric pencil matrices.",
+      "scope_and_credit": "The signature convention is the original authors’ Definition Eight, using the multiplicity convention of Definition Seven on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the parameters is allowed. A positive parameter at which the pencil is singular is also included. The parameter zero is outside the asserted domain.",
+      "clause": "nonincrease-on-positive-axis",
+      "conclusion": "The Lean inequality puts the signature at the later parameter on the left, asserting that it is at most the signature at the earlier parameter.",
+      "definitions": "Each pencil value is formed by adding the constant matrix to the scalar multiple of the variable matrix at the specified parameter.",
+      "dependencies": "The Lean conclusion uses real scalar action and matrix addition, then integer order on the difference of the spectral counts.",
+      "hypotheses": "The positive lower endpoint and weak ordering encode precisely a comparison at any increasing pair on the positive real axis from Definition Three.",
+      "nonvacuity": "The one dimensional identity and negative identity give signatures positive one, zero and negative one at parameters below, equal to and above one, respectively.",
+      "quantifiers": "The two real parameters are universally quantified. The earlier parameter is strictly positive and at most the later one, which also implies positivity of the later parameter.",
+      "scope_and_credit": "The direction comes from Conjecture One and carries over through the next paragraph’s explicit extension. Figure Two supplies numerical evidence for the latter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero dimension, singular matrices, repeated eigenvalues, zero eigenvalues and equal positive parameters all occur within the quantified types and predicates.",
+      "clause": "boundary-cases",
+      "conclusion": "The same weak inequality is asserted at singular matrices and becomes equality when the parameters agree or when the dimension is zero.",
+      "definitions": "The signature uses strict sign selection with algebraic multiplicity. Its value at an empty spectrum is the difference of two zero cardinalities.",
+      "dependencies": "Empty finite types and multiset cardinality are realized in Mathlib. The empty characteristic polynomial root multiset follows from the characteristic polynomial being one.",
+      "hypotheses": "Positive semidefiniteness is weak, and symmetry and positive parameter order impose no invertibility, distinctness or distinct-parameter condition.",
+      "nonvacuity": "An identically zero pencil has a persistent zero spectrum, and a one dimensional identity with its negative as coefficient has a singularity at the positive parameter one.",
+      "quantifiers": "The universally quantified natural dimension, real matrices and ordered positive parameters retain empty and degenerate instances.",
+      "scope_and_credit": "These are boundary instances of the finite real matrix extension. The ranges used to generate the plots in Figure Two belong to the experiment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "115437de2acff906a96e1ff3afcfbbcd732b7de72ffb63d64509898989ad3373",
+  "repository": "lean4human/L4H-20261211-062600-7FC8-RealSymmetricMatrixPencilSignatureMonotonicity",
+  "reviewer_operation": "site-review-4sCUEr7uYCjT4r_BwVY0kabkcJR7LZTZIjKMjDQbsu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph after Conjecture One on page seven gives the arbitrary real symmetric matrix extension, including positive semidefiniteness of the constant term. Definition Three on page two supplies the positive real parameter domain, and Definitions Seven and Eight on page four supply the inertia counts and their signed difference. The frozen target quantifies every common finite size, both real matrices and every ordered pair of positive parameters. It uses the same signed count and compares the later value against the earlier value. Figure Two illustrates the extension numerically. The transition bounds belong to the graph discussion and the cited formal theorem proves the graph specialization.",
+  "source_digest": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any finite dimension and let $A,B\\in\\mathbb{R}^{n\\times n}$ be symmetric, with $A$ positive semidefinite.",
+      "id": "real-symmetric-matrices",
+      "lean_fragment": "∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ),\n      A.PosSemidef → B.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $n\\in\\mathbb{N}$ and $x^{\\mathsf T}Ax\\ge 0$ for every $x\\in\\mathbb{R}^n$.",
+      "id": "positive-semidefinite-constant",
+      "lean_fragment": "∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ),\n      A.PosSemidef → B.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real symmetric matrix $Q$, let $N_+(Q)$ and $N_-(Q)$ count its strictly positive and strictly negative eigenvalues, respectively, with algebraic multiplicity. Define $\\operatorname{sig}(Q)=N_+(Q)-N_-(Q)$.",
+      "id": "signature-with-multiplicity",
+      "lean_fragment": "let signature (Q : Matrix (Fin n) (Fin n) ℝ) : ℤ :=\n          ((Q.charpoly.roots.filter (fun x => 0 < x)).card : ℤ) -\n            ((Q.charpoly.roots.filter (fun x => x < 0)).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\operatorname{sig}(A+\\varepsilon B)$ nonincreasing for $\\varepsilon>0$? In full, the assertion is\n$$\\forall s,t\\in\\mathbb{R},\\qquad 0<s\\le t \\;\\Longrightarrow\\; \\operatorname{sig}(A+tB)\\le\\operatorname{sig}(A+sB).$$",
+      "id": "nonincrease-on-positive-axis",
+      "lean_fragment": "∀ (s t : ℝ), 0 < s → s ≤ t →\n        let signature (Q : Matrix (Fin n) (Fin n) ℝ) : ℤ :=\n          ((Q.charpoly.roots.filter (fun x => 0 < x)).card : ℤ) -\n            ((Q.charpoly.roots.filter (fun x => x < 0)).card : ℤ)\n        signature (A + t • B) ≤ signature (A + s • B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quantifiers include singular matrices, repeated and zero eigenvalues, and equal positive parameters. In dimension zero the signature is zero.",
+      "id": "boundary-cases",
+      "lean_fragment": "∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ),\n      A.PosSemidef → B.IsHermitian →\n      ∀ (s t : ℝ), 0 < s → s ≤ t →\n        let signature (Q : Matrix (Fin n) (Fin n) ℝ) : ℤ :=\n          ((Q.charpoly.roots.filter (fun x => 0 < x)).card : ℤ) -\n            ((Q.charpoly.roots.filter (fun x => x < 0)).card : ℤ)\n        signature (A + t • B) ≤ signature (A + s • B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9e8ff567549059189e1a6cc395661e152322383",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full finite dimensional matrix conjecture as a comparison at every ordered pair of positive parameters. It defines signature in Lean by counting roots with multiplicity and taking the integer difference between the positive and negative counts.",
+      "credit": "Riccardo Bonetto and Hildeberto Jardón Kojakhmetov proposed the extension immediately after Conjecture One and illustrated it numerically in Figure Two. Trureturing contributors formalized the graph specialization and a positive inertia index comparison.",
+      "motivation": "The real symmetric pencil compares how the counts of positive and negative eigenvalues change with the weight of the linear term. A positive semidefinite constant matrix allows the question to cover singular pencils as well as nonsingular ones.",
+      "statement": "Let $n$ be any finite dimension and let $A,B\\in\\mathbb{R}^{n\\times n}$ be symmetric, with $A$ positive semidefinite. For a real symmetric matrix $Q$, let $N_+(Q)$ and $N_-(Q)$ count its strictly positive and strictly negative eigenvalues, respectively, with algebraic multiplicity. Define $\\operatorname{sig}(Q)=N_+(Q)-N_-(Q)$.\n\nIs $\\operatorname{sig}(A+\\varepsilon B)$ nonincreasing for $\\varepsilon>0$? In full, the assertion is\n$$\\forall s,t\\in\\mathbb{R},\\qquad 0<s\\le t \\;\\Longrightarrow\\; \\operatorname{sig}(A+tB)\\le\\operatorname{sig}(A+sB).$$",
+      "title": "Signature monotonicity for real symmetric matrix pencils"
+    },
+    "zh": {
+      "contribution": "目标把有限维实对称矩阵束的推广写成对每一对有序正参数的比较。Lean 按重数分别统计特征多项式的正根与负根，再取两种计数的整数差。",
+      "credit": "Riccardo Bonetto 与 Hildeberto Jardón Kojakhmetov 在猜想一之后明确提出这一推广，并在图二中给出数值例证。Trureturing 贡献者形式化证明了图矩阵特例，并给出正惯性指数的比较引理。",
+      "motivation": "这个实对称矩阵束刻画正特征值与负特征值的数目怎样随线性项权重改变。常数矩阵只要求半正定，因而命题涵盖矩阵在某些参数处奇异的情形。",
+      "statement": "设 $n$ 为任意有限维数，$A,B\\in\\mathbb{R}^{n\\times n}$ 为实对称矩阵，且 $A$ 半正定。对实对称矩阵 $Q$，令 $N_+(Q)$ 和 $N_-(Q)$ 分别为严格正和严格负的特征值个数，均按代数重数计数。定义符号差为 $\\operatorname{sig}(Q)=N_+(Q)-N_-(Q)$。\n\n当 $\\varepsilon>0$ 时，$\\operatorname{sig}(A+\\varepsilon B)$ 是否单调不增？完整断言为\n$$\\forall s,t\\in\\mathbb{R},\\qquad 0<s\\le t \\;\\Longrightarrow\\; \\operatorname{sig}(A+tB)\\le\\operatorname{sig}(A+sB).$$",
+      "title": "实对称矩阵束的符号差单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062600-7FC8-RealSymmetricMatrixPencilSignatureMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The target includes zero dimension, weak semidefiniteness, singular matrices, repeated eigenvalues, zero eigenvalues and equal positive parameters. The empty spectrum has signature zero, and zero roots enter neither strict filter.",
+    "correspondence": {
+      "conclusion": "For every ordered pair of positive real parameters the signature at the larger parameter is at most its value at the smaller parameter.",
+      "correspondence": "The two quantified Lean matrix arguments are indexed by the same finite set. Positive semidefiniteness supplies symmetry and the nonnegative quadratic form. Hermitian symmetry over the reals supplies the other symmetry. Real symmetry identifies all characteristic roots with the spectral eigenvalues.",
+      "definitions": "Definitions Seven and Eight count eigenvalues with multiplicity and give the positive count minus the negative count. Lean takes the corresponding integer difference of the strict sign filters on the characteristic root multiset.",
+      "hypotheses": "The matrices are real and square of one common finite size. The constant matrix is symmetric positive semidefinite, the other matrix is symmetric, and Definition Three supplies the positive real parameter domain.",
+      "reviewer": "site-review-4sCUEr7uYCjT4r_BwVY0kabkcJR7LZTZIjKMjDQbsu0",
+      "scope": "The audited target is the unnumbered extension on page seven. The published graph Conjecture One is recovered using a combinatorial Laplacian as the constant term and an adjacency matrix as the variable term. Figure Two supplies numerical illustrations.",
+      "source_statement": "In the first paragraph after Conjecture One, the authors explicitly extend the monotonicity question from mixed graph matrices to every sum of a real symmetric positive semidefinite matrix and a positive multiple of a real symmetric matrix."
+    },
+    "dependencies": "The target imports Mathlib and uses finite square matrices, positive semidefiniteness, Hermitian symmetry, characteristic polynomials and multiset operations. The comparison to spectral signature uses the real symmetric spectral theorem. No graph data appear in the target.",
+    "domains": "The dimension is any natural number, both matrices act on its finite real coordinate space, and the inequality is quantified over all ordered pairs of strictly positive real parameters.",
+    "nonvacuity": "For instance, a one dimensional identity constant matrix and a negative identity coefficient satisfy the hypotheses. Their scalar pencil has positive, zero and negative values as the positive parameter crosses one.",
+    "preparer": "site-publication-d9e8ff567549059189e1a6cc395661e152322383",
+    "reviewer": "site-review-4sCUEr7uYCjT4r_BwVY0kabkcJR7LZTZIjKMjDQbsu0",
+    "source_sha256": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab",
+    "target_digest": "2da31f0e59c480e275ef58ce1fe162217141329d610c6aacd5c1fcd6aadd98e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Riccardo Bonetto",
+      "Hildeberto Jardón Kojakhmetov"
+    ],
+    "locator": "Section Three, page seven, first paragraph immediately after Conjecture One. Figure Two on page nine illustrates the extension. Definition Three on page two fixes the positive parameter domain, and Definitions Seven and Eight on page four define inertia and signature.",
+    "path": "README.md",
+    "prior_credit": "Riccardo Bonetto and Hildeberto Jardón Kojakhmetov proposed the extension and illustrated it numerically. The linked TrureTuring proof establishes the graph specialization and records the positive-subspace comparison used there. For general matrices, positive rescaling and the Courant–Fischer min–max principle prove the assertion.",
+    "revision": "d9e8ff567549059189e1a6cc395661e152322383",
+    "sha256": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab"
+  },
+  "source_digest": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab",
+  "sources": {
+    "README.md": {
+      "sha256": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ),\n      A.PosSemidef → B.IsHermitian →\n      ∀ (s t : ℝ), 0 < s → s ≤ t →\n        let signature (Q : Matrix (Fin n) (Fin n) ℝ) : ℤ :=\n          ((Q.charpoly.roots.filter (fun x => 0 < x)).card : ℤ) -\n            ((Q.charpoly.roots.filter (fun x => x < 0)).card : ℤ)\n        signature (A + t • B) ≤ signature (A + s • B)\n",
+    "state": "preparing",
+    "target_digest": "2da31f0e59c480e275ef58ce1fe162217141329d610c6aacd5c1fcd6aadd98e7"
+  },
+  "target_id": "proposition"
+}
