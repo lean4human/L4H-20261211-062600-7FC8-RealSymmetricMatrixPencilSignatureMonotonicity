@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062600-7FC8-RealSymmetricMatrixPencilSignatureMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be any finite dimension and let $A,B\\in\\mathbb{R}^{n\\times n}$ be symmetric, with $A$ positive semidefinite. For a real symmetric matrix $Q$, let $N_+(Q)$ and $N_-(Q)$ count its strictly positive and strictly negative eigenvalues, respectively, with algebraic multiplicity. Define $\\operatorname{sig}(Q)=N_+(Q)-N_-(Q)$.\n\nIs $\\operatorname{sig}(A+\\varepsilon B)$ nonincreasing for $\\varepsilon>0$? In full, the assertion is\n$$\\forall s,t\\in\\mathbb{R},\\qquad 0<s\\le t \\;\\Longrightarrow\\; \\operatorname{sig}(A+tB)\\le\\operatorname{sig}(A+sB).$$",
+          "title": "Signature monotonicity for real symmetric matrix pencils",
+          "value": "The assertion compares the inertia signatures of every real symmetric pencil with a positive semidefinite constant term across the entire positive parameter axis, including at singular matrices."
+        },
+        "zh": {
+          "statement": "设 $n$ 为任意有限维数，$A,B\\in\\mathbb{R}^{n\\times n}$ 为实对称矩阵，且 $A$ 半正定。对实对称矩阵 $Q$，令 $N_+(Q)$ 和 $N_-(Q)$ 分别为严格正和严格负的特征值个数，均按代数重数计数。定义符号差为 $\\operatorname{sig}(Q)=N_+(Q)-N_-(Q)$。\n\n当 $\\varepsilon>0$ 时，$\\operatorname{sig}(A+\\varepsilon B)$ 是否单调不增？完整断言为\n$$\\forall s,t\\in\\mathbb{R},\\qquad 0<s\\le t \\;\\Longrightarrow\\; \\operatorname{sig}(A+tB)\\le\\operatorname{sig}(A+sB).$$",
+          "title": "实对称矩阵束的符号差单调性",
+          "value": "本命题比较常数项为半正定矩阵的任意实对称矩阵束在整个正参数轴上的符号差，涵盖矩阵奇异时的参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Riccardo Bonetto",
+          "Hildeberto Jardón Kojakhmetov"
+        ],
+        "locator": "Section Three, page seven, first paragraph immediately after Conjecture One. Figure Two on page nine illustrates the extension. Definition Three on page two fixes the positive parameter domain, and Definitions Seven and Eight on page four define inertia and signature.",
+        "path": "README.md",
+        "prior_credit": "Riccardo Bonetto and Hildeberto Jardón Kojakhmetov proposed the extension and illustrated it numerically. The linked TrureTuring proof establishes the graph specialization and records the positive-subspace comparison used there. For general matrices, positive rescaling and the Courant–Fischer min–max principle prove the assertion.",
+        "revision": "d9e8ff567549059189e1a6cc395661e152322383",
+        "sha256": "1228de6b72d9699fb3e9567bbf08abe5aa6aebc3b8f55315c70cd449602354ab"
+      },
+      "state": "preparing",
+      "target_digest": "2da31f0e59c480e275ef58ce1fe162217141329d610c6aacd5c1fcd6aadd98e7"
+    }
+  }
 }
